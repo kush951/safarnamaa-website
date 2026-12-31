@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAFARNAMAA | Har Safar, Ek Kahani</title>
+<meta name="claude:search" content="A travel brand website for SAFARNAMAA with Himalayan destination pages, sample tour packages, search filters and trip enquiry forms. Navy, ivory and gold design. Travel agency and tour planner site for Himachal, Kashmir, Ladakh and Spiti.">
+<meta name="description" content="Thoughtfully planned Himalayan journeys to Shimla, Manali, Kasol, Kashmir, Ladakh and Spiti.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142B46;--gold:#C6A15B;--bg:#F7F5EF;--card:#fff;--line:#EAEAEA;--ink:#242424;--head:#142B46;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b2c;--card:#162a42;--line:#2a3f5a;--ink:#e8e6e0;--head:#F7F5EF;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1b2c;--card:#162a42;--line:#2a3f5a;--ink:#e8e6e0;--head:#F7F5EF;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;color:var(--head);line-height:1.15}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px}h3{font-size:1.3rem;margin:8px 0}
+a{color:inherit}section{padding:72px max(20px,calc((100% - 1140px)/2));position:relative}
+
+/* Scroll progress bar */
+.scroll-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),#f3d89b);z-index:20;transition:width .1s linear;pointer-events:none}
+
+/* Navbar */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(20,43,70,.96);backdrop-filter:blur(10px);color:#F7F5EF;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px max(20px,calc((100% - 1140px)/2));transition:box-shadow .3s ease,background .3s ease}
+nav.scrolled{box-shadow:0 10px 30px rgba(8,18,32,.28);background:rgba(14,32,54,.94)}
+.logo{font:600 1.3rem Fraunces,serif;letter-spacing:.12em;text-decoration:none;transition:color .25s}.logo:hover{color:var(--gold)}
+#links{display:flex;gap:22px}#links a{text-decoration:none;font-size:.9rem;position:relative;padding:4px 0;transition:color .25s}
+#links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+#links a:hover{color:var(--gold)}#links a:hover::after{transform:scaleX(1);transform-origin:left}
+#menu{display:none}
+
+/* Buttons */
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--gold);background:var(--gold);color:#142B46;font:700 .9rem Manrope,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),filter .25s,box-shadow .25s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 20px rgba(198,161,91,.28)}
+.btn:active{transform:translateY(0)}
+.ghost{background:none;color:inherit}.ghost:hover{background:rgba(198,161,91,.12);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* Hero with mountain & cloud video + drifting mist + SVG ridge */
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;color:#F7F5EF;position:relative;overflow:hidden;background:#0e1f33}
+.hero-content{position:relative;z-index:4}
+.hero-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(circle at 70% 25%,#284b6e 0%,#142B46 55%,#0b1726 100%)}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 8s ease-out;filter:saturate(1.05) contrast(1.04)}
+.hero-vid.ready{opacity:.82;transform:scale(1)}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(120deg,rgba(12,26,44,.86) 0%,rgba(20,43,70,.62) 52%,rgba(12,26,44,.72) 100%)}
+
+/* Animated drifting cloud & mist layers */
+.cloud-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;width:180%;height:45%;left:-40%;background:radial-gradient(ellipse at 25% 55%,rgba(247,245,239,.14) 0%,transparent 58%),radial-gradient(ellipse at 65% 45%,rgba(247,245,239,.11) 0%,transparent 52%),radial-gradient(ellipse at 85% 60%,rgba(198,161,91,.07) 0%,transparent 50%);filter:blur(26px);will-change:transform}
+.cloud.c1{bottom:12%;animation:cloudDrift1 38s linear infinite}
+.cloud.c2{bottom:2%;opacity:.85;animation:cloudDrift2 54s linear infinite reverse}
+.cloud.c3{top:8%;height:35%;opacity:.55;animation:cloudDrift1 68s linear infinite}
+@keyframes cloudDrift1{0%{transform:translateX(-12%) translateY(0)}50%{transform:translateX(8%) translateY(-10px)}100%{transform:translateX(-12%) translateY(0)}}
+@keyframes cloudDrift2{0%{transform:translateX(10%) translateY(0)}50%{transform:translateX(-10%) translateY(8px)}100%{transform:translateX(10%) translateY(0)}}
+
+.hero svg.ridge{position:absolute;inset:auto 0 0;width:100%;height:46%;z-index:2;opacity:.52;pointer-events:none}
+.hero svg.ridge path.route-line{stroke-dasharray:600;stroke-dashoffset:600;animation:drawRoute 2.6s cubic-bezier(.22,1,.36,1) .4s forwards}
+@keyframes drawRoute{to{stroke-dashoffset:0}}
+
+.hero h1{color:#F7F5EF;font-size:clamp(2.5rem,9vw,6.5rem);letter-spacing:.08em;text-shadow:0 6px 28px rgba(0,0,0,.35)}
+.tag{font:400 1.7rem Fraunces,serif;color:var(--gold);margin-bottom:8px}
+.hero p{max-width:560px}
+
+/* Hero staggered entrance */
+.hero-anim{opacity:0;transform:translateY(22px);animation:heroIn .85s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--hd,0s)}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+
+/* Video scene switcher pill */
+.vid-ctrl{position:absolute;right:max(20px,calc((100% - 1140px)/2));bottom:20px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(14,27,44,.72);backdrop-filter:blur(8px);border:1px solid rgba(198,161,91,.35);padding:6px 10px;border-radius:3px;font-size:.75rem;color:#F7F5EF}
+.vid-ctrl button{background:none;border:1px solid transparent;color:#F7F5EF;font:600 .74rem Manrope,sans-serif;padding:4px 8px;border-radius:2px;cursor:pointer;transition:.2s}
+.vid-ctrl button:hover{border-color:rgba(198,161,91,.6);color:var(--gold)}
+.vid-ctrl button.active{background:var(--gold);color:#142B46}
+
+.search{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--ink);padding:14px;display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;max-width:720px;border-radius:3px;box-shadow:0 16px 40px rgba(8,18,32,.32)}
+:root[data-theme=dark] .search{background:rgba(22,42,66,.94)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .search{background:rgba(22,42,66,.94)}}
+.search select,.search input{flex:1 1 160px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:2px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{font-size:.85rem;font-weight:600;display:block}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .35s}
+.card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 14px 30px rgba(20,43,70,.12)}
+.body{padding:20px;flex:1}
+.pic{height:190px;position:relative;background:var(--c,#365a78);display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:.72rem;overflow:hidden;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.pic:before{content:"";position:absolute;inset:25% 0 0;background:#0006;clip-path:polygon(0 70%,22% 25%,38% 55%,61% 0,80% 48%,100% 20%,100% 100%,0 100%);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.pic.has-img:before{inset:55% 0 0;clip-path:none;background:linear-gradient(transparent,rgba(14,27,44,.65))}
+.pic.has-img span:empty{display:none}
+.card:hover .pic:before,.mason .pic:hover:before{transform:scale(1.06) translateY(-2px)}
+.pic span{position:relative;z-index:2}
+
+/* Video tiles in Travel Experiences & Atmospheric strip */
+.vid-tile{position:relative;overflow:hidden;background:#142B46;border:1px solid var(--line);border-radius:2px}
+.vid-tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.vid-tile:hover video{transform:scale(1.05)}
+.vid-tile .cap{position:absolute;inset:auto 0 0;padding:14px 16px;background:linear-gradient(transparent,rgba(14,27,44,.88));color:#F7F5EF;font-size:.85rem;z-index:2}
+.vid-tile .cap b{color:var(--gold);display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.05rem}
+.vid-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.vid-strip .vid-tile{height:240px}
+
+.primary{grid-column:span 1;border-top:3px solid var(--gold)}.primary .pic{height:300px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}.wide{grid-column:1/-1}
+.ok{border:1px solid var(--gold);padding:18px;margin-top:16px;animation:pageIn .4s ease}
+.mason{columns:3 230px;gap:14px;margin-top:24px}.mason .pic{break-inside:avoid;margin-bottom:14px;transition:transform .35s ease,box-shadow .35s ease}.mason .pic:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(20,43,70,.16)}
+details{border-bottom:1px solid var(--line);padding:12px 0;transition:border-color .25s}details[open]{border-color:var(--gold)}summary{cursor:pointer;font-weight:600}
+.alt{background:var(--card)}ul,ol{padding-left:20px}.sample{font-size:.8rem;opacity:.75}.price{font:600 1.5rem Fraunces,serif;color:var(--head)}
+.avatar{width:100%;aspect-ratio:4/3;border:1px dashed var(--gold);display:grid;place-items:center;text-align:center;font:3rem Fraunces,serif;color:var(--gold);transition:background .3s,transform .3s}.card:hover .avatar{background:rgba(198,161,91,.08);transform:scale(1.01)}.avatar small{font:.75rem Manrope,sans-serif}
+i[data-lucide],svg.lucide{color:var(--gold);transition:transform .3s ease}
+.why-item{padding:16px;border:1px solid transparent;border-radius:2px;transition:border-color .3s,transform .3s,background .3s}
+.why-item:hover{border-color:rgba(198,161,91,.45);transform:translateY(-4px);background:var(--card)}
+.why-item:hover svg.lucide{transform:scale(1.15) rotate(-4deg)}
+.step-card{border-top:2px solid var(--gold);padding:16px 14px;transition:transform .3s ease,background .3s ease}
+.step-card:hover{transform:translateY(-4px);background:rgba(198,161,91,.06)}
+
+/* Scroll reveal & route transition */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.page-enter{animation:pageIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+footer{background:#142B46;color:#F7F5EF;padding:48px max(20px,calc((100% - 1140px)/2))}footer a{display:block;text-decoration:none;font-size:.9rem;transition:color .2s,transform .2s}footer a:hover{color:var(--gold);transform:translateX(3px)}
+@media(max-width:860px){#menu{display:block}#links{display:none;width:100%;flex-direction:column;padding-top:14px}#links.open{display:flex}.vid-ctrl{position:static;margin-top:16px;align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-anim{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="sbar" aria-hidden="true"></div>
+<nav id="nav"><a class="logo" href="#home">SAFARNAMAA</a><button id="menu" class="btn ghost" aria-label="Menu" aria-expanded="false">Menu</button><div id="links"></div></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+/* ===== CENTRAL CONFIG: edit these ===== */
+const CFG={whatsapp:"910000000000",email:"hello@safarnamaa.example",instagram:"https://instagram.com/your-handle",address:"[Business address to be added]",
+photos:{
+  shimla:"images/shimla.jpg",
+  manali:"images/manali.jpg",
+  kasol:"images/kasol.jpg",
+  kashmir:"images/kashmir.jpg",
+  jammu:"https://commons.wikimedia.org/wiki/Special:FilePath/Trikuta_Mountain.jpg?width=1200",
+  ladakh:"images/ladakh.jpg",
+  spiti:"images/spiti.jpg",
+},
+videos:[
+  {label:"Kinnaur Monsoon Clouds",sub:"Pangi, Himachal Pradesh",url:"https://upload.wikimedia.org/wikipedia/commons/3/3d/Timelapse_2025_Kinnaur_Monsoon.webm",type:"video/webm"},
+  {label:"Mountain Ridge Sunset",sub:"Drifting dusk cloudscape",url:"https://upload.wikimedia.org/wikipedia/commons/b/b2/Time_Lapse_Clouds_above_Steens_Mountain_(36203941112).webm",type:"video/webm"},
+  {label:"Alpine Peak Weather",sub:"Rolling mist & high summits",url:"https://upload.wikimedia.org/wikipedia/commons/7/75/Mount_Rainier_Weather_Timelapse.webm",type:"video/webm"}
+]};
+
+/* name, colour, summary, best time, duration, attractions, stay, tip, days */
+const D={
+shimla:["Shimla","#40617a","Colonial-era hill town with cedar forests and ridge walks.","March–June; December–January for winter","3–4 days","The Ridge, Mall Road, Jakhu Temple, Kufri, Christ Church","Hotels and cottages near town","Much of the Mall area is pedestrian-only, so pack comfortable shoes.","Arrive and walk the Ridge and Mall Road|Kufri excursion|Jakhu Temple and departure"],
+manali:["Manali","#35685f","Snow views, riverside cafés and the gateway to Solang and Atal Tunnel.","March–June; December–February for snow","4–5 days","Hadimba Temple, Old Manali, Solang Valley, Atal Tunnel, Vashisht","Riverside hotels, cottages and homestays","Snow can close roads; keep a buffer day in winter.","Arrive, explore Old Manali|Solang Valley|Atal Tunnel and Sissu|Hadimba, Vashisht and departure"],
+kasol:["Kasol","#56683f","Pine-lined Parvati Valley village with slow days and treks.","March–June; September–November","2–3 days","Parvati River, Chalal, Manikaran Sahib, Tosh","Guesthouses, camps and riverside stays","Carry cash and stay well back from the fast-flowing river.","Arrive and walk to Chalal|Manikaran and Tosh|Riverside morning and departure"],
+kashmir:["Kashmir","#4a5f8c","Lakes, gardens and meadows from Srinagar to Pahalgam.","April–October; December–February for snow","5–7 days","Dal Lake, Mughal Gardens, Gulmarg, Pahalgam, Sonamarg","Hotels and houseboats","Check current travel advisories before booking; postpaid SIMs work best.","Arrive in Srinagar, shikara ride|Mughal Gardens|Gulmarg day trip|Drive to Pahalgam|Pahalgam valleys|Return and departure"],
+jammu:["Jammu","#8a6a45","City of temples and the base for the Vaishno Devi pilgrimage.","October–March","2–4 days","Raghunath Temple, Bahu Fort, Katra, Patnitop","Hotels in Jammu, Katra or Patnitop","Vaishno Devi yatra registration is required; arrange it early.","Arrive, Raghunath Temple and Bahu Fort|Travel to Katra and yatra|Patnitop and departure"],
+ladakh:["Leh-Ladakh","#8c5a3c","High desert, monasteries and vivid blue lakes.","June–September","7–9 days","Leh Palace, Thiksey, Nubra Valley, Pangong Tso, Khardung La","Hotels in Leh; camps at Nubra and Pangong","Rest on arrival to acclimatise, and ask a doctor first if you have heart or lung concerns. Check current permit rules.","Arrive in Leh and rest|Gentle local sightseeing|Sham Valley|Drive to Nubra|Nubra to Pangong|Return to Leh|Departure"],
+spiti:["Spiti Valley","#6c5f55","Remote cold desert of cliff-top monasteries and stone villages.","June–September","7–9 days","Key Monastery, Kibber, Kaza, Dhankar, Chandratal","Homestays, guesthouses and seasonal camps","Acclimatise gradually; network and medical help are limited.","Shimla to Kalpa|Kalpa to Tabo|Dhankar to Kaza|Key and Kibber|Langza and Hikkim|Chandratal (season permitting)|Drive to Manali"]};
+
+/* id: name, destinations, nights, sample price, days */
+const P=[
+["shimla-manali","Shimla–Manali Escape",["shimla","manali"],6,18999,["Arrive Shimla, Mall Road","Kufri excursion","Drive to Manali","Solang Valley","Atal Tunnel and Sissu","Hadimba and Old Manali","Departure"]],
+["manali-kasol","Manali–Kasol Trail",["manali","kasol"],5,15999,["Arrive Manali","Solang Valley","Old Manali and Vashisht","Drive to Kasol","Manikaran and Chalal","Departure"]],
+["himachal","Complete Himachal",["shimla","manali","kasol"],8,27999,["Arrive Shimla","Kufri","Drive to Manali","Solang Valley","Atal Tunnel","Old Manali","Drive to Kasol","Manikaran and Tosh","Departure"]],
+["kashmir","Kashmir Experience",["kashmir"],5,24999,D.kashmir[8].split("|")],
+["jammu","Jammu & Katra Darshan",["jammu"],2,8999,D.jammu[8].split("|")],
+["ladakh","Leh-Ladakh Adventure",["ladakh"],6,32999,D.ladakh[8].split("|")],
+["spiti","Spiti Valley Expedition",["spiti"],7,29999,[...D.spiti[8].split("|"),"Departure from Manali"]]];
+
+const $=s=>document.querySelector(s),ic=n=>`<i data-lucide="${n}"></i>`;
+const wa=t=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
+const waBtn=(t,l="Enquire on WhatsApp")=>`<a class="btn ghost" target="_blank" rel="noopener" href="${wa(t)}">${l}</a>`;
+const pic=(k,label="Photo to be added")=>{const src=CFG.photos[k];const text=src?(label==="Photo to be added"?"":label):label;return `<div class="pic${src?" has-img":""}" role="img" aria-label="${label}" style="--c:${D[k]?.[1]||"#365a78"};${src?`background-image:url('${src}')`:""}"><span>${text}</span></div>`};
+const dCard=(k,i=0)=>`<article class="card reveal ${["shimla","manali","kasol"].includes(k)?"primary":""}" style="--d:${(i%4)*.07}s">${pic(k)}<div class="body"><h3>${D[k][0]}</h3>${["shimla","manali","kasol"].includes(k)?'<p class="sample">Primary destination</p>':""}<p>${D[k][2]}</p><div class="row"><a class="btn ghost" href="#${k}">Explore Destination</a></div></div></article>`;
+const pCard=(p,i=0)=>`<article class="card reveal" style="--d:${(i%4)*.07}s">${pic(p[2][0])}<div class="body"><h3>${p[1]}</h3><p>${p[3]} nights / ${p[3]+1} days · ${p[2].map(k=>D[k][0]).join(", ")}</p><p class="price">₹${p[4].toLocaleString("en-IN")}</p><p class="sample">Sample starting price per person, not a quote</p><p><b>Highlights:</b> ${p[2].map(k=>D[k][5].split(", ").slice(0,2).join(", ")).join(", ")}</p><p><b>Stay:</b> ${D[p[2][0]][6]} (twin sharing, subject to availability)</p><p><b>Includes:</b> stay, breakfast, transfers and sightseeing by road, trip coordination.</p><p><b>Excludes:</b> flights and trains, other meals, entry fees, activities, personal expenses, taxes.</p><div class="row"><a class="btn" href="#pkg-${p[0]}">View Itinerary</a>${waBtn("Hello SAFARNAMAA, I am interested in "+p[1])}</div></div></article>`;
+const days=a=>`<ol>${a.map((x,i)=>`<li class="reveal" style="--d:${i*.05}s"><p>${x}</p></li>`).join("")}</ol>`;
+const faq=a=>a.map(([q,r],i)=>`<details class="reveal" style="--d:${i*.04}s"><summary>${q}</summary><p>${r}</p></details>`).join("");
+const FAQ=[["Can the itinerary be customised?","Yes. Tell us your dates, pace and interests and we plan around them."],["Are prices final?","No. Prices shown are samples. A written quote follows your enquiry."],["Is a booking confirmed when I enquire?","No. It is confirmed only after you approve the itinerary and we confirm availability and payment in writing."],["Do you book trains?","We coordinate train bookings, subject to availability."]];
+
+const F=(n,l,t="text",x="required")=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
+const S=(n,l,o)=>`<label>${l}<select name="${n}" required><option value="">Select</option>${o.map(v=>`<option>${v}</option>`).join("")}</select></label>`;
+const contactFields=()=>F("Name","Full name")+F("Phone","Phone number","tel",'required pattern="[+0-9 \\-]{10,16}" title="Enter 10 to 16 digits"')+F("Email","Email","email");
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const form=(kind,fields,btn)=>`<form class="form" data-kind="${kind}">${fields}<div class="wide"><button class="btn">${btn}</button><div aria-live="polite"></div></div></form>`;
+const trip=d=>form("Trip enquiry",contactFields()+S("Destination","Preferred destination",[...Object.values(D).map(x=>x[0]),"Not sure yet"])+F("Start date","Travel start date","date",`required min="${today}" value="${d||""}"`)+F("Travellers","Number of travellers","number",'required min="1" value="2"')+F("Days","Number of days","number",'required min="1" value="5"')+F("Budget","Budget per person (₹)","number",'required min="1000"')+S("Stay","Accommodation preference",["Homestay","Standard hotel","Premium hotel","Camp or cottage"])+'<label class="wide">Special requirements<textarea name="Requirements" rows="3"></textarea></label>',"Prepare my enquiry");
+
+const TEAM=[["Atharva Dhoble","Founder & Creative Director","Architecture student","Atharva conceived SAFARNAMAA to bring structured planning and creativity to travel. Architecture taught him that good experiences begin with understanding space, movement, function and detail.","Business vision, brand development, travel planning concepts, itinerary standards, strategy, quality control"],
+["Kush Pohane","Co-Founder & Travel Logistics Coordinator","BCA","Kush makes sure the essential arrangements are organised before a journey begins.","Hotel reservations, train booking coordination, accommodation, travel documents, booking updates, logistics"],
+["Ayan Ghanchi","Co-Founder & Guest Experience and Operations Coordinator","BCA","Ayan keeps travellers informed, prepared and guided from departure to return.","Guest communication, pre-departure instructions, essentials reminders, wake-up calls, daily schedules, on-trip updates"]];
+const JOBS=[["Travel Research","Research routes, seasons and stays; keep destination notes current.","Curiosity, careful fact-checking"],["Digital Marketing","Plan social posts and campaigns; track results.","Social media, basic analytics"],["Content Writing","Write destination guides, itineraries and captions.","Clear English or Hindi writing"],["Graphic Design","Design posts, brochures and itinerary layouts.","Canva or Adobe tools, layout sense"],["Customer Relations","Answer enquiries and follow up with guests.","Patience, clear communication"],["Travel Operations","Track bookings, documents and trip schedules.","Organisation, spreadsheets"]];
+
+const vidTile=(v,i)=>`<div class="vid-tile reveal" style="--d:${i*.1}s"><video autoplay muted loop playsinline preload="metadata"><source src="${v.url}" type="${v.type}"></video><div class="cap"><b>${v.label}</b>${v.sub}</div></div>`;
+
+function home(){return `<section class="hero" id="home">
+<div class="hero-video-wrap" aria-hidden="true">
+  <video id="heroVid" class="hero-vid" autoplay muted loop playsinline preload="auto">
+    <source src="${CFG.videos[0].url}" type="${CFG.videos[0].type}">
+  </video>
+</div>
+<div class="hero-scrim" aria-hidden="true"></div>
+<div class="cloud-layer" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
+<svg class="ridge" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#31516f" d="M0 260L180 110 300 210 510 20 700 220 870 90 1200 250V400H0Z"/><path fill="#eee9dc" d="M510 20L455 72 500 62 525 88 545 60 575 87Z"/><path fill="#1d3d52" d="M0 310L250 200 470 320 760 190 990 310 1200 230V400H0Z"/><path fill="#0d2033" d="M0 360Q300 290 600 360T1200 340V400H0Z"/><path class="route-line" fill="none" stroke="#C6A15B" stroke-width="3" d="M620 400C480 360 800 345 690 318S780 260 760 215"/></svg>
+<div class="hero-content">
+  <h1 class="hero-anim" style="--hd:.05s">SAFARNAMAA</h1>
+  <p class="tag hero-anim" style="--hd:.18s">“Har Safar, Ek Kahani.”</p>
+  <p class="hero-anim" style="--hd:.28s">Discover the beauty of the Himalayas with thoughtfully planned journeys, comfortable stays and unforgettable experiences.</p>
+  <p class="hero-anim" style="--hd:.36s">We don't just plan where you go. We take care of how your journey unfolds.</p>
+  <div class="row hero-anim" style="--hd:.46s"><a class="btn" href="#destinations">Explore Destinations</a><a class="btn ghost" href="#plan">Plan Your Trip</a></div>
+  <div class="search hero-anim" style="--hd:.56s"><select id="qd" aria-label="Destination"><option value="">Where to?</option>${Object.keys(D).map(k=>`<option value="${k}">${D[k][0]}</option>`).join("")}</select><input id="qs" type="date" min="${today}" aria-label="Start date"><button class="btn" id="find">Find packages</button></div>
+</div>
+<div class="vid-ctrl hero-anim" style="--hd:.7s" aria-label="Mountain video scene selector">
+  <span>Scene:</span>
+  ${CFG.videos.map((v,i)=>`<button type="button" class="vswitch ${i===0?"active":""}" data-vi="${i}">${v.label.split(" ")[0]}</button>`).join("")}
+  <button type="button" id="vtoggle" aria-label="Pause background video">Pause</button>
+</div>
+</section>
+<section id="destinations"><h2 class="reveal">Explore destinations</h2><p class="reveal">More than a destination. A journey designed around you.</p><div class="grid">${Object.keys(D).map((k,i)=>dCard(k,i)).join("")}</div></section>
+<section id="packages" class="alt"><h2 class="reveal">Featured tour packages</h2><div class="form reveal"><label>Search<input id="term" type="search" placeholder="e.g. Kasol"></label><label>Destination<select id="fd"><option value="">All</option>${Object.keys(D).map(k=>`<option value="${k}">${D[k][0]}</option>`).join("")}</select></label><label>Duration<select id="fn"><option value="99">Any</option><option value="5">Up to 5 nights</option><option value="6">Up to 6 nights</option></select></label></div><div class="grid" id="plist"></div></section>
+<section id="why"><h2 class="reveal">Your Journey Deserves Better Planning.</h2><p class="reveal">A memorable journey begins long before the travel date. It starts with thoughtful planning, attention to detail and an understanding of what travellers truly expect.</p><div class="grid">${[["map","Thoughtfully planned journeys"],["user-round","Personalised experiences"],["clipboard-check","Organised arrangements"],["headset","Dedicated guest assistance"],["search","Attention to every detail"],["message-circle","Transparent communication"],["mountain","Memorable travel"]].map(([i,t],idx)=>`<div class="why-item reveal" style="--d:${(idx%4)*.07}s">${ic(i)}<h3>${t}</h3></div>`).join("")}</div></section>
+<section class="alt"><h2 class="reveal">How it works</h2><div class="grid">${["Choose your destination","Customise your trip","Receive your itinerary","Confirm your booking","Enjoy your journey"].map((t,i)=>`<div class="step-card reveal" style="--d:${i*.08}s"><p class="price">${i+1}</p><h3>${t}</h3></div>`).join("")}</div></section>
+<section id="team"><h2 class="reveal">Meet the founding team</h2><p class="reveal">Successful journeys take creativity, planning, coordination and teamwork.</p><div class="grid">${TEAM.map((t,i)=>`<article class="card reveal" style="--d:${i*.1}s"><div class="body"><div class="avatar"><div>${t[0].split(" ").map(w=>w[0]).join("")}<br><small>Portrait to be added</small></div></div><h3>${t[0]}</h3><p><b>${t[1]}</b><br>${t[2]}</p><p>${t[3]}</p><details><summary>Responsibilities</summary><p>${t[4]}</p></details></div></article>`).join("")}</div></section>
+<section class="alt"><h2 class="reveal">Mountains &amp; clouds in motion</h2><p class="reveal">Drifting clouds, high passes and shifting Himalayan weather—every frame sets the mood for the road ahead.</p><div class="vid-strip">${CFG.videos.map(vidTile).join("")}</div><h3 class="reveal" style="margin-top:34px">Travel experiences</h3><p class="sample reveal">Placeholder frames for your own trip photographs.</p><div class="mason">${["Himalayan peaks","Snowfall","Mountain roads","Valleys","Lakes","Adventure activities","Hotels and cottages","Group journeys"].map((t,i)=>pic(Object.keys(D)[i%7],t).replace('style="',`style="height:${[260,170,210][i%3]}px;`)).join("")}</div></section>
+<section><h2 class="reveal">Traveller stories</h2><p class="reveal">Real feedback will appear here after our guests share it.</p><div class="grid">${[1,2,3].map((n,i)=>`<blockquote class="card body reveal" style="--d:${i*.08}s"><p>Sample testimonial ${n}: a traveller's own words about their trip will go here.</p><p class="sample">Placeholder, not a real review</p></blockquote>`).join("")}</div></section>
+<section id="plan" class="alt"><h2 class="reveal">Customise your trip</h2><div class="reveal">${trip()}</div></section>
+<section id="careers"><h2 class="reveal">Be a Part of Journeys Worth Remembering.</h2><p class="reveal">Internships for people who care about travel, marketing, design and guest experience.</p><div class="grid">${JOBS.map((j,i)=>`<div class="card body reveal" style="--d:${(i%3)*.08}s"><h3>${j[0]} Intern</h3><p>${j[1]}</p><p><b>Skills:</b> ${j[2]}</p></div>`).join("")}</div><h3 class="reveal" style="margin-top:28px">Apply</h3><div class="reveal">${form("Internship application",contactFields()+S("Role","Role",JOBS.map(j=>j[0]+" Intern"))+F("Resume","Resume link (Drive or similar)","url")+'<label class="wide">Why you?<textarea name="About" rows="3" required></textarea></label>',"Prepare my application")}</div></section>
+<section id="contact" class="alt"><h2 class="reveal">Contact us</h2><p class="reveal">${ic("mail")} ${CFG.email}<br>${ic("map-pin")} ${CFG.address}<br>${ic("instagram")} <a href="${CFG.instagram}" target="_blank" rel="noopener">Instagram (placeholder)</a></p><div class="row reveal">${waBtn("Hello SAFARNAMAA","Chat on WhatsApp")}</div><div class="reveal">${form("Message",contactFields()+'<label class="wide">Message<textarea name="Message" rows="3" required></textarea></label>',"Prepare my message")}</div><h3 class="reveal" style="margin-top:28px">Frequently asked questions</h3>${faq(FAQ)}</section>`}
+
+const dest=k=>{const d=D[k],ps=P.filter(p=>p[2].includes(k));return `<section class="page-enter"><a href="#destinations">Back to destinations</a><h2>${d[0]}</h2>${pic(k,d[0]+" photograph to be added")}<p>${d[2]}</p><div class="grid">${[["Best time",d[3]],["Duration",d[4]],["Attractions",d[5]],["Accommodation",d[6]+". No hotel is pre-booked or partnered."],["Travel tip",d[7]]].map(([a,b],i)=>`<div class="reveal" style="--d:${i*.06}s"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div><h3>Suggested day-wise itinerary</h3>${days(d[8].split("|"))}<div class="row"><a class="btn" href="#plan">Book or enquire</a>${waBtn("I want to plan a trip to "+d[0])}</div></section><section class="alt"><h2>Tour packages</h2><div class="grid">${ps.map((p,i)=>pCard(p,i)).join("")}</div><h3>FAQs</h3>${faq([[`When should I visit ${d[0]}?`,d[3]+"."],[`How many days do I need?`,d[4]+"."],...FAQ])}</section>`};
+const pack=p=>`<section class="page-enter"><a href="#packages">Back to packages</a><h2>${p[1]}: itinerary</h2>${days(p[5])}</section><section class="alt"><div class="grid">${pCard(p,0)}</div><h2>Enquire about this trip</h2>${trip()}</section>`;
+const LEGAL={privacy:["Privacy Policy","We use the details you send only to respond to your enquiry or application and arrange your travel. We do not sell them. Contact us to have them deleted."],terms:["Terms and Conditions","Bookings are confirmed only in writing. Services from hotels, transporters and railways follow their own terms. Weather and road closures may change plans."],cancellation:["Cancellation Policy","Cancellation charges and refund timelines depend on the providers booked. They will be stated in writing before you pay."]};
+
+function links(){const l=[["destinations","Destinations"],["packages","Packages"],["why","Why us"],["team","Team"],["careers","Careers"],["contact","Contact"],["plan","Plan Your Trip"]];$("#links").innerHTML=l.map(([h,t])=>`<a href="#${h}">${t}</a>`).join("");
+$("#foot").innerHTML=`<div class="grid"><div><p class="logo">SAFARNAMAA</p><p>Har Safar, Ek Kahani.</p></div><div><b>Quick links</b>${l.map(([h,t])=>`<a href="#${h}">${t}</a>`).join("")}</div><div><b>Destinations</b>${Object.keys(D).map(k=>`<a href="#${k}">${D[k][0]}</a>`).join("")}</div><div><b>Connect</b><a href="${wa("Hello")}" target="_blank" rel="noopener">WhatsApp</a><a href="${CFG.instagram}" target="_blank" rel="noopener">Instagram</a><p>${CFG.email}</p>${Object.entries(LEGAL).map(([h,v])=>`<a href="#${h}">${v[0]}</a>`).join("")}</div></div><p class="sample">© ${new Date().getFullYear()} SAFARNAMAA. Contact details are placeholders.</p>`}
+
+let io;
+function observeReveals(){
+  const els=document.querySelectorAll(".reveal:not(.in)");
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){
+    els.forEach(el=>el.classList.add("in"));return;
+  }
+  if(!io)io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{threshold:0.08,rootMargin:"0px 0px -30px 0px"});
+  els.forEach(el=>io.observe(el));
+}
+
+function setupHeroVideo(){
+  const v=$("#heroVid");if(!v)return;
+  const markReady=()=>v.classList.add("ready");
+  v.addEventListener("canplay",markReady,{once:true});
+  if(v.readyState>=3)markReady();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){
+    v.pause();const t=$("#vtoggle");if(t)t.textContent="Play";
+  }
+}
+
+let view="";
+function filter(){const t=$("#term").value.toLowerCase(),d=$("#fd").value,n=+$("#fn").value;const r=P.filter(p=>(p[1]+p[2].map(k=>D[k][0]+D[k][5])).toLowerCase().includes(t)&&(!d||p[2].includes(d))&&p[3]<=n);$("#plist").innerHTML=r.map((p,i)=>pCard(p,i)).join("")||'<p>No package matches. Clear a filter or <a href="#plan">plan a custom trip</a>.</p>';observeReveals()}
+function route(){const h=location.hash.slice(1),p=P.find(x=>"pkg-"+x[0]===h),v=D[h]||p||LEGAL[h]?h:"home";
+if(v!==view){view=v;$("#app").innerHTML=D[v]?dest(v):p?pack(p):LEGAL[v]?`<section class="page-enter"><h2>${LEGAL[v][0]}</h2><p>${LEGAL[v][1]}</p><p class="sample">Draft placeholder. Have it reviewed before launch.</p></section>`:home();if(v==="home"){filter();setupHeroVideo()}document.title=(D[v]?.[0]||p?.[1]||LEGAL[v]?.[0]||"Har Safar, Ek Kahani")+" | SAFARNAMAA";window.lucide&&lucide.createIcons();observeReveals()}
+const el=v==="home"&&h&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0);$("#links").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)}
+
+$("#menu").onclick=e=>e.target.setAttribute("aria-expanded",$("#links").classList.toggle("open"));
+document.addEventListener("input",e=>{if(["term","fd","fn"].includes(e.target.id))filter()});
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("vswitch")){
+    const idx=+e.target.dataset.vi,vid=$("#heroVid"),cfg=CFG.videos[idx];
+    if(vid&&cfg){
+      vid.classList.remove("ready");
+      vid.innerHTML=`<source src="${cfg.url}" type="${cfg.type}">`;
+      vid.load();vid.play().catch(()=>{});
+      vid.addEventListener("canplay",()=>vid.classList.add("ready"),{once:true});
+      document.querySelectorAll(".vswitch").forEach(b=>b.classList.toggle("active",b===e.target));
+      const t=$("#vtoggle");if(t)t.textContent="Pause";
+    }
+    return;
+  }
+  if(e.target.id==="vtoggle"){
+    const vid=$("#heroVid");if(!vid)return;
+    if(vid.paused){vid.play().catch(()=>{});e.target.textContent="Pause"}
+    else{vid.pause();e.target.textContent="Play"}
+    return;
+  }
+  if(e.target.id!=="find")return;
+  const d=$("#qd").value,s=$("#qs").value;$("#fd").value=d;filter();
+  const f=$('[data-kind="Trip enquiry"]').elements;if(d)f.Destination.value=D[d][0];if(s)f["Start date"].value=s;
+  $("#packages").scrollIntoView();
+});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,msg=f.dataset.kind+" for SAFARNAMAA\n"+[...new FormData(f)].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n");
+f.querySelector("[aria-live]").innerHTML=`<div class="ok"><b>Your details are ready, but not sent yet.</b><p>Send them to us on WhatsApp to complete your enquiry.${f.dataset.kind[0]==="I"?" Attach your resume in the chat too.":""}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${wa(msg)}">Send on WhatsApp</a></div></div>`});
+addEventListener("scroll",()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("#sbar").style.width=(h>0?Math.min(100,scrollY/h*100):0)+"%";
+  $("#nav").classList.toggle("scrolled",scrollY>24);
+},{passive:true});
+addEventListener("hashchange",route);links();route();
+</script>
+</body>
+</html>
